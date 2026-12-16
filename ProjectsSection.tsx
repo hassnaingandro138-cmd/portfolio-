@@ -63,9 +63,9 @@ function TiltProjectCard({
       ref={cardRef}
       data-interactive="true"
       layout
-      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 28 }}
+      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
         duration: 0.55,
         delay: prefersReducedMotion ? 0 : index * 0.07,
@@ -314,12 +314,24 @@ export default function ProjectsSection() {
               </button>
 
               <div className="aspect-[16/10] w-full overflow-hidden bg-[#EAF5FF]">
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
+                {!failedImages[selectedProject.id] ? (
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    referrerPolicy="no-referrer"
+                    onError={() =>
+                      setFailedImages((prev) => ({ ...prev, [selectedProject.id]: true }))
+                    }
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#EAF5FF] via-[#EFE9FF] to-[#E6FAFC] p-6 text-center">
+                    <FolderCode className="h-12 w-12 text-[#2563EB]" />
+                    <p className="mt-3 text-base font-bold text-[#17233D]">
+                      {selectedProject.title}
+                    </p>
+                  </div>
+                )}
               </div>
 
               <div className="p-6 sm:p-8">

@@ -22,19 +22,36 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 18);
 
-      const scrollPos = window.scrollY + 140;
       for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
         const el = document.getElementById(NAV_ITEMS[i].id);
-        if (el && el.offsetTop <= scrollPos) {
+        if (el && el.getBoundingClientRect().top <= 160) {
           setActiveSection(NAV_ITEMS[i].id);
           break;
         }
       }
     };
 
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleNavClick = (id: string) => {

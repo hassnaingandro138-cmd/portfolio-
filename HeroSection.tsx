@@ -114,13 +114,14 @@ export default function HeroSection({ onOpenCv }: HeroSectionProps) {
       return () => window.clearInterval(cycle);
     }
 
+    let pauseTimeout: number | undefined;
     const timeout = window.setTimeout(
       () => {
         if (!isDeleting) {
           const next = currentRole.slice(0, typedText.length + 1);
           setTypedText(next);
           if (next === currentRole) {
-            window.setTimeout(() => setIsDeleting(true), 1500);
+            pauseTimeout = window.setTimeout(() => setIsDeleting(true), 1500);
           }
         } else {
           const next = currentRole.slice(0, typedText.length - 1);
@@ -134,7 +135,12 @@ export default function HeroSection({ onOpenCv }: HeroSectionProps) {
       isDeleting ? 45 : 85
     );
 
-    return () => window.clearTimeout(timeout);
+    return () => {
+      window.clearTimeout(timeout);
+      if (pauseTimeout !== undefined) {
+        window.clearTimeout(pauseTimeout);
+      }
+    };
   }, [typedText, isDeleting, roleIndex, prefersReducedMotion]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {

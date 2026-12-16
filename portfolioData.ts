@@ -1,3 +1,9 @@
+import pixelmindImg from '../assets/images/project_pixelmind_ai_1797418069201.jpg';
+import aiMediaStudioImg from '../assets/images/project_ai_media_studio_1797418070331.jpg';
+import hassnainClothsImg from '../assets/images/project_hassnain_cloths_1797418070845.jpg';
+import racingGameImg from '../assets/images/project_racing_game_1797418070165.jpg';
+import webShowcaseImg from '../assets/images/project_web_showcase_1797418070188.jpg';
+
 export const PROFILE_INFO = {
   name: 'HASSNAIN ALI',
   displayName: 'Hassnain Ali',
@@ -121,7 +127,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     fullDescription:
       'PIXELMIND AI is an image-to-prompt analysis tool designed to help creators and developers reverse-engineer visual references into clear, reusable text prompts. It focuses on clean workspace ergonomics, instant style breakdown, and structured prompt formatting.',
     techStack: ['AI Development', 'JavaScript', 'HTML5', 'CSS3'],
-    image: '/src/assets/images/project_pixelmind_ai_1797418069201.jpg',
+    image: pixelmindImg,
     highlights: [
       'Clean side-by-side image upload and prompt inspection workspace',
       'Structured style, lighting, and framing keyword breakdown',
@@ -138,7 +144,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     fullDescription:
       'An all-in-one generative media studio interface built to streamline visual storytelling—combining prompt drafting, frame-by-frame scene previews, and clean project organization in a calm light-mode workspace.',
     techStack: ['AI Workflows', 'Web Development', 'Responsive UI', 'JavaScript'],
-    image: '/src/assets/images/project_ai_media_studio_1797418070331.jpg',
+    image: aiMediaStudioImg,
     highlights: [
       'Storyboard-style frame sequencing for visual concepts',
       'Minimalist distraction-free canvas with emerald focus states',
@@ -155,7 +161,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     fullDescription:
       'HASSNAIN Cloths is a responsive fashion e-commerce website concept designed with minimalist editorial product cards, clear garment categorization, and intuitive browsing across mobile and desktop viewports.',
     techStack: ['Website Development', 'HTML5', 'CSS3', 'JavaScript'],
-    image: '/src/assets/images/project_hassnain_cloths_1797418070845.jpg',
+    image: hassnainClothsImg,
     highlights: [
       'Clean editorial product showcase with structured visual hierarchy',
       'Responsive category navigation and lookbook grid system',
@@ -172,7 +178,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     fullDescription:
       'An interactive 3D racing game prototype built to explore real-time motion, track perspective, vehicle steering physics, and crisp HUD feedback directly in modern web browsers.',
     techStack: ['JavaScript', 'CSS 3D / Web Graphics', 'Game Logic'],
-    image: '/src/assets/images/project_racing_game_1797418070165.jpg',
+    image: racingGameImg,
     highlights: [
       'Responsive steering and speed control loop',
       'Dynamic coastal twilight aesthetic and clean speed telemetry',
@@ -189,7 +195,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     fullDescription:
       'A growing body of personal frontend builds focused on clean grid systems, accessible typography, smooth CSS motion, and reliable cross-device responsiveness.',
     techStack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
-    image: '/src/assets/images/project_web_showcase_1797418070188.jpg',
+    image: webShowcaseImg,
     highlights: [
       'Pixel-accurate responsive layouts tested on mobile and desktop',
       'Clean component separation and semantic HTML foundations',
